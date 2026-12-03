@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local configuration (.env.example is the committed template)
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Credentials must never be committed
+*service-account*.json
+*-credentials.json
+*.p8

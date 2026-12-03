@@ -1,0 +1,87 @@
+{
+  "$comment": "Example only, prices checked on 2026-12-02: model ids and prices change often. Check each provider's current model list and price page before use. Prices are integers in micro-USD per million tokens (1.25 USD/M = 1250000). DeepSeek bills half price off-peak; the catalog keeps the peak price, an upper bound. OpenAI bills prompts above 272K input tokens at a higher tier, which the catalog cannot express: such calls are undercounted. No cache write price for Anthropic: the gateway does not turn its cache on.",
+  "providers": {
+    "openai": {
+      "kind": "openai-responses",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
+    "deepseek": {
+      "kind": "openai-compatible",
+      "baseUrl": "https://api.deepseek.com",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "maxTokensField": "max_tokens"
+    },
+    "anthropic": {
+      "kind": "anthropic",
+      "apiKeyEnv": "ANTHROPIC_API_KEY"
+    },
+    "google": {
+      "kind": "google",
+      "apiKeyEnv": "GEMINI_API_KEY"
+    }
+  },
+  "models": {
+    "general": {
+      "provider": "anthropic",
+      "providerModel": "claude-sonnet-5-5",
+      "pricing": {
+        "inputMicroUsdPerMTok": 2000000,
+        "cachedInputMicroUsdPerMTok": 100000,
+        "outputMicroUsdPerMTok": 10000000
+      },
+      "maxOutputTokens": 8192,
+      "fallbacks": ["general-backup", "general-budget"]
+    },
+    "general-backup": {
+      "provider": "openai",
+      "providerModel": "gpt-6.2-sol",
+      "pricing": {
+        "inputMicroUsdPerMTok": 2000000,
+        "cachedInputMicroUsdPerMTok": 100000,
+        "cacheWriteMicroUsdPerMTok": 2500000,
+        "outputMicroUsdPerMTok": 10000000
+      },
+      "maxOutputTokens": 8192,
+      "firstEventTimeoutMs": 60000
+    },
+    "general-budget": {
+      "provider": "google",
+      "providerModel": "gemini-3.5-flash-lite",
+      "pricing": {
+        "inputMicroUsdPerMTok": 300000,
+        "cachedInputMicroUsdPerMTok": 30000,
+        "outputMicroUsdPerMTok": 2500000
+      },
+      "maxOutputTokens": 8192,
+      "extraParams": {
+        "thinkingConfig": {
+          "includeThoughts": true
+        }
+      }
+    },
+    "reasoner": {
+      "provider": "deepseek",
+      "providerModel": "deepseek-v4-pro",
+      "pricing": {
+        "inputMicroUsdPerMTok": 1320000,
+        "cachedInputMicroUsdPerMTok": 44000,
+        "outputMicroUsdPerMTok": 3960000
+      },
+      "maxOutputTokens": 8192,
+      "replayContinuation": true,
+      "fallbacks": ["general"]
+    }
+  },
+  "aliases": {
+    "permanent": {
+      "default": "general"
+    },
+    "scheduled": [
+      {
+        "from": "default",
+        "to": "general-budget",
+        "at": "2027-06-30T00:00:00Z"
+      }
+    ]
+  }
+}

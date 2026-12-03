@@ -1,0 +1,45 @@
+{
+  "name": "llm-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Streaming LLM gateway: one SSE contract over OpenAI (Responses API), OpenAI-compatible, Anthropic and Google models, server-side tool loop, failover only before the first token, real cancellation and exact usage.",
+  "license": "MIT",
+  "author": "Mathieu Bardey",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "smoke": "vitest run --config vitest.smoke.config.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/server.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node --env-file-if-exists=.env dist/server.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "protobufjs": false
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@google/genai": "^3.6.1",
+    "fastify": "^5.12.8",
+    "openai": "^7.66.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

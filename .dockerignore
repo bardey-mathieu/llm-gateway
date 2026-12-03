@@ -1,0 +1,10 @@
+# Only package.json, the lockfile, src/ and config/ are needed to build and run the image.
+node_modules
+dist
+coverage
+test
+.git
+.github
+.env
+.env.*
+*.log

@@ -1,0 +1,42 @@
+{
+  "$comment": "Demo catalog: scripted models, no API key needed. See models.example.json for real providers.",
+  "providers": {
+    "demo": {
+      "kind": "fake"
+    }
+  },
+  "models": {
+    "demo-fast": {
+      "provider": "demo",
+      "providerModel": "demo-fast",
+      "pricing": {
+        "inputMicroUsdPerMTok": 100000,
+        "outputMicroUsdPerMTok": 400000
+      },
+      "maxOutputTokens": 1024,
+      "fallbacks": ["demo-backup"]
+    },
+    "demo-backup": {
+      "provider": "demo",
+      "providerModel": "demo-backup",
+      "pricing": {
+        "inputMicroUsdPerMTok": 50000,
+        "outputMicroUsdPerMTok": 200000
+      },
+      "maxOutputTokens": 1024
+    }
+  },
+  "aliases": {
+    "permanent": {
+      "demo-legacy": "demo-fast",
+      "demo-latest": "demo-fast"
+    },
+    "scheduled": [
+      {
+        "from": "demo-latest",
+        "to": "demo-backup",
+        "at": "2030-01-01T00:00:00Z"
+      }
+    ]
+  }
+}
